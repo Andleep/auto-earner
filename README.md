@@ -43,7 +43,7 @@ An AI agent can inspect a public company website and receive structured JSON for
 - USDC
 - Exact pay-per-request settlement
 - Pay-to wallet supplied by `PAY_TO`
-- Facilitator: OpenX402
+- Facilitator: PayAI public x402 facilitator (`https://facilitator.payai.network`), with `X402_FACILITATOR_URL` override. The public tier includes limited free credits; no paid top-up is enabled by this change.
 
 ## Run locally
 
