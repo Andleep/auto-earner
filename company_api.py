@@ -387,10 +387,17 @@ NETWORK = "eip155:8453"
 def x402_catalog():
     resources = [{"resource":"https://auto-earner.onrender.com/v1/company","method":"POST","price":PRICE,"network":NETWORK,"currency":"USDC"},{"resource":"https://auto-earner.onrender.com/v1/company/batch","method":"POST","price":BATCH_PRICE,"network":NETWORK,"currency":"USDC"},{"resource":"https://auto-earner.onrender.com/v1/domain-intelligence","method":"POST","price":DOMAIN_PRICE,"network":NETWORK,"currency":"USDC"},{"resource":"https://auto-earner.onrender.com/v1/full-intelligence","method":"POST","price":FULL_PRICE,"network":NETWORK,"currency":"USDC"},{"resource":"https://auto-earner.onrender.com/v1/decision-report","method":"POST","price":DECISION_PRICE,"network":NETWORK,"currency":"USDC"}]
     return jsonify(resources=resources, ownershipProofs=[PAY_TO])
+def _facilitator_url(environ=None):
+    source = os.environ if environ is None else environ
+    value = str(source.get("X402_FACILITATOR_URL", "https://facilitator.payai.network")).strip()
+    if not value:
+        raise RuntimeError("X402_FACILITATOR_URL cannot be blank")
+    return value
+
 if not PAY_TO:
     raise RuntimeError("PAY_TO environment variable is required")
 print("X402_BOOT_1", flush=True)
-_facilitator = HTTPFacilitatorClientSync({"url": os.getenv("X402_FACILITATOR_URL", "https://facilitator.payai.network")})
+_facilitator = HTTPFacilitatorClientSync({"url": _facilitator_url()})
 print("X402_BOOT_2", flush=True)
 _server = x402ResourceServerSync(_facilitator)
 print("X402_BOOT_3", flush=True)
